@@ -34,7 +34,7 @@ module Dilemma
 
     abstract type AbstractPlayer end
 
-    getname(player::AbstractPlayer) = first(Base.names(typeof(player).name.module))
+    getname(player::AbstractPlayer) = nameof(parentmodule(typeof(player)))
     startgame!(player::AbstractPlayer, game::PlayerGameState) = nothing
     endgame!(player::AbstractPlayer, game::PlayerGameState) = nothing
     getmove!(rng::Random.AbstractRNG, player::AbstractPlayer, game::PlayerGameState) = error("AbstractPlayer")
