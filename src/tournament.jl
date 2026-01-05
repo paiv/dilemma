@@ -148,12 +148,12 @@ function @main(args)
     !isnothing(opts.seed) && (@show opts.seed)
 
     if opts.all_original || any(p isa FortranAppPlayer for p in opts.players)
-        Distributed.nworkers() < 2 && error("Fortran players require isolation")
+        Distributed.nworkers() < 2 && error("Fortran player require isolation")
     end
-    w1, w2 = Distributed.workers()
+    ws = Distributed.workers()
 
-    players = createplayers(opts.players, opts.all_original, worker=w1)
-    opponents = createplayers(opts.players, opts.all_original, worker=w2)
+    players = createplayers(opts.players, opts.all_original, worker=first(ws))
+    opponents = createplayers(opts.players, opts.all_original, worker=last(ws))
     names = Dilemma.getname.(players)
 
     @info "running the tournament..."
